@@ -57,7 +57,8 @@ if (cambio.some(x => x.t.k === 'calendario')) cambio = files.filter(x => cambio.
 if (!cambio.length) { console.log('No hay archivos nuevos o modificados. Nada que actualizar.'); process.exit(0); }
 
 (async () => {
-  const prev = (!TODO && fs.existsSync(OUT)) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
+  // con --todo se vuelven a procesar todos los archivos, partiendo de los datos guardados (no se pierde nada que no esté en entrada/)
+  const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
   const state = restore(prev || null);
   state.updName = state.updName || {};
   let errores = 0;
