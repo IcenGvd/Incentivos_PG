@@ -2367,7 +2367,11 @@ function render(){
   $('paceBar').style.width=Math.min(100,pace*100)+'%';
   $('paceLbl').textContent='Día laborable · '+INC.mesLargo(c1.cur);
   const dLong=x=>new Date(x+'T12:00:00').toLocaleDateString('es-PE',{day:'numeric',month:'long'});
-  $('paceTxt').textContent=(state.__cierre?`Cierre de ${INC.mesLargo(state.__cierre)} · ${c1.dlCur} días laborables`+(LIVE.cierre&&LIVE.cierre.mes===state.__cierre?'':' · sin TC de cierre: cobertura con la TC vigente'):`Día laborable ${c1.dt} de ${c1.dlCur}`)+(state.lastSale?` · Venta al ${dLong(state.lastSale)}`:'')+(state.tc&&state.tc.fecha?` · TC al ${dLong(state.tc.fecha)}`:'');
+  $('paceTxt').textContent=(state.__cierre?`Cierre de ${INC.mesLargo(state.__cierre)} · ${c1.dlCur} días laborables`+(LIVE.cierre&&LIVE.cierre.mes===state.__cierre?'':' · sin TC de cierre: cobertura con la TC vigente'):`Día laborable ${c1.dt} de ${c1.dlCur}`)+(()=>{ // mes en curso: fecha de actualización (día en que se subió el archivo); cierre: fecha de los datos
+    const U=state.upd||{}, upDay=(x,f)=>{ const k=x?dayKey(x):null; return k&&(!f||k>=f)?k:f; };
+    const vD=state.__cierre?state.lastSale:upDay(U.ventas,state.lastSale), tD=state.__cierre?(state.tc&&state.tc.fecha):upDay(U.tc,state.tc&&state.tc.fecha);
+    $('paceTxt').title=state.__cierre?'':`Venta con datos hasta el ${dLong(state.lastSale)} · TC con fecha ${dLong(state.tc&&state.tc.fecha)}`;
+    return (vD?` · Venta al ${dLong(vD)}`:'')+(tD?` · TC al ${dLong(tD)}`:''); })();
   const sm=(a,one,many)=>a.length===0?null:a.length===1?one(a[0]):`${a.length} ${many}`;
   const EXPN={TIT:'Titulares',M12:'M1–M2',M34:'M3–M4'};
   $('hdrEyebrow').textContent=[sm(ui.suc,s=>INC.SUCNAME[s]||s,'sucursales')||'Todas las sucursales',sm(ui.jefe,x=>x,'jefes'),sm(ui.grupo,x=>x,'supervisores'),sm(ui.vend,x=>x,'vendedores'),ui.exp.length?ui.exp.map(x=>EXPN[x]).join(' + '):null].filter(Boolean).join(' · ')+` · ${fmtN(R.n)} vendedores`;
