@@ -1,13 +1,13 @@
 {
  "BDPGMESACTUAL.csv": {
-  "sha1": "bd0011dea754813c8c16efb603f456211c2d5262",
+  "sha1": "d7736fcd73d121e8d2ad681398ab2a2d14be5564",
   "archivo": "BDPGMESACTUAL.csv",
   "tipo": "Venta del mes",
   "partes": 1
  },
  "TC_MASLOW.xlsm": {
-  "sha1": "6b18a9a387ae50ff74dc15dcf4beac45623ba892",
-  "archivo": "TC VENDEDORES MASLOW NOV'26.xlsm",
+  "sha1": "8c4d1cd5110949b8ec43c2f13829be20595644b6",
+  "archivo": "TC VENDEDORES MASLOW DIC'26.xlsm",
   "tipo": "TC Maslow",
   "partes": 1
  },
